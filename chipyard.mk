@@ -47,9 +47,12 @@ VCS_NONCC_OPTS := \
 	$(VCS_NONCC_OPTS)
 
 ifeq ($(sim_name),verilator)
+
+ifeq ($(findstring CVA6,$(CONFIG)),)
 EXTRA_SIM_PREPROC_DEFINES += \
 	$(base_dir)/generators/radiance/src/main/resources/vsrc/vortex/third_party/fpnew/src/fpnew_pkg.sv \
-	$(base_dir)/generators/radiance/src/main/resources/vsrc/vortex/third_party/fpnew/src/fpu_div_sqrt_mvp/hdl/defs_div_sqrt_mvp.sv \
+	$(base_dir)/generators/radiance/src/main/resources/vsrc/vortex/third_party/fpnew/src/fpu_div_sqrt_mvp/hdl/defs_div_sqrt_mvp.sv
+endif
 
 EXT_INCDIRS += \
 	$(base_dir)/generators/radiance/src/main/resources/vsrc/vortex/third_party/fpnew/src/common_cells/include/common_cells \
